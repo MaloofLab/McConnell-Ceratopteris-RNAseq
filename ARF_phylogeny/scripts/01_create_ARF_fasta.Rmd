@@ -1,0 +1,185 @@
+---
+author: "Julin Maloof"
+date: "Dec 04, 2026"
+title: "01_create_ARF_Fasta"
+output: html_document
+---
+
+I would like to classify the C. richarfii ARFs is class A, B, or C.  I will use the sequences used in [Kato 2015](https://doi.org/10.1371/journal.pgen.1005084) and add the Ceratopteris sequences to them.
+
+The goal of this script is to create a fasta file that has all of the sequences needed for alignment.
+
+```{r, message=FALSE}
+library(tidyverse)
+library(Biostrings)
+library(here)
+library(ggtree)
+library(treeio)
+```
+
+## ARF genes from Kato
+
+```{r}
+kato_arf <- readxl::read_excel(here("ARF_phylogeny", "input", "Kato_2015_ARFs.xlsx")) %>% 
+    dplyr::rename(Database = `Database*`) %>%
+    mutate(Database = str_replace_all(Database, ", ", " "))
+
+kato_arf
+```
+
+## Get Ceratopteris gene ids
+
+```{r}
+Cr_annotation <- read_tsv(here("shared", "input", "Crichardii_676_v2.1.annotation_info.txt"))
+Cr_arf <- Cr_annotation %>% filter(
+    if_any(where(is.character), ~ str_detect(.x, regex("auxin.*response.*factor", ignore_case = TRUE)))) %>%
+    filter(peptideName != "Ceric.36G051100.1.p") # this one doesn't align well
+
+Cr_arf
+
+all_arf <- Cr_arf %>% 
+    select(Name = locusName, Accession = peptideName) %>%
+    mutate(Database = "JGI Crichardii_676_v2.1",
+           Organism = "C. richardii") %>%
+    bind_rows(kato_arf)
+
+all_arf
+```
+
+## Make fasta
+
+### Ceratopteris genes
+```{r}
+Cr_prot <- readAAStringSet("~/Sequences/ref_genomes/C_richardii_v2.1/annotation/Crichardii_676_v2.1.protein_primaryTranscriptOnly.fa.gz")
+
+names(Cr_prot) <- names(Cr_prot) %>% str_remove(" .*")
+
+Cr_prot <- Cr_prot[names(Cr_prot) %in% {all_arf %>% filter(Organism == "C. richardii") %>% pull(Accession)}]
+
+Cr_prot
+```
+
+### Physcomitrium genes
+```{r}
+Pp_prot <- readAAStringSet("~/Sequences/ref_genomes/P_patens/Ppatens_947_v7.1.protein_primaryTranscriptOnly.fa.gz")
+
+# A lot of name alteration...unsure if I am really getting the 
+# correct genes.  Will become clear when I try to align.
+
+names(Pp_prot) <- names(Pp_prot) %>%
+    str_remove("-[0-9]*\\.p .*") %>%
+    str_replace("V7_", "0") %>%
+    str_replace("g0", "G")
+
+Pp_prot <- Pp_prot[names(Pp_prot) %in% {all_arf %>% filter(Organism == "P. patens") %>% pull(Name)}]
+
+Pp_prot
+```
+
+### Selaginella genes
+```{r}
+Sm_prot <- readAAStringSet("~/Sequences/ref_genomes/S_moellendorffii/Smoellendorffii_91_v1.0.protein_primaryTranscriptOnly.fa.gz")
+
+names(Sm_prot) <- names(Sm_prot) %>% str_remove(" .*")
+
+Sm_prot <- Sm_prot[names(Sm_prot) %in% {all_arf %>% filter(Organism == "S. moellendorffii") %>% pull(Accession)}]
+
+names(Sm_prot) <- str_c("Sm", names(Sm_prot))
+
+Sm_prot
+```
+
+### Arabidopsis genes
+```{r}
+At_prot <- readAAStringSet("~/Sequences/ref_genomes/A_thaliana/Athaliana_167_TAIR10.protein_primaryTranscriptOnly.fa.gz")
+
+names(At_prot) <- names(At_prot) %>% str_remove("\\.[0-9] .*")
+
+At_prot <- At_prot[names(At_prot) %in% {all_arf %>% filter(Organism == "Arabidopsis") %>% pull(Accession)}]
+
+At_prot
+```
+
+
+### Marchantia genes
+Downloaded manually from [DDJB](https://getentry.ddbj.nig.ac.jp/top-e.html) Using Accession numbers from Kato:  AB981317 (MpARF1), AB981318 (MpARF2), AB981319 (MpARF3)
+
+```{r}
+Mp_prot <- readAAStringSet(here("ARF_phylogeny", "input", "Mp_ARFs.fasta"))
+Mp_prot
+```
+
+## combined fasta file
+
+I am going to skip Pp because of accession number uncertainity
+```{r}
+all_fasta <- c(Cr_prot, Sm_prot, At_prot, Mp_prot)
+writeXStringSet(all_fasta, here("ARF_phylogeny", "output", "ARFs.fa"))
+all_fasta
+```
+
+## Sequence alignment
+
+### align it
+```{bash}
+cd $HOME/git/McConnell-Ceratopteris-RNAseq/ARF_phylogeny/output
+
+time mafft  --localpair --maxiterate 1000 --thread -1 --reorder ARFs.fa  > ARFs_aligned.fa
+```
+
+### Trim it
+Dimerization starts at 165; DBD starts at 286; ARF ancillary domain ends at 639
+
+```{r}
+ARFs_aligned <- readAAMultipleAlignment(here("ARF_phylogeny", "output", "ARFs_aligned.fa"))
+
+ARFs_aligned
+
+ARFs_aligned_trimmed <- ARFs_aligned %>% 
+    AAMultipleAlignment(start=165, end = 639)
+
+ARFs_aligned
+
+ARFs_aligned_trimmed
+
+ARFs_aligned_trimmed_masked <- ARFs_aligned_trimmed %>%
+    maskGaps(min.fraction=0.5, min.block.width=1)
+
+ARFs_aligned_trimmed_masked
+
+maskedratio(ARFs_aligned_trimmed_masked)
+
+ARFs_aligned_trimmed_masked %>% 
+    as("AAStringSet") %>% # drop masked sequences
+    writeXStringSet(here("ARF_phylogeny", "output", "ARFs_aligned_trimmed.fa"))
+```
+
+```{bash}
+cd $HOME/git/McConnell-Ceratopteris-RNAseq/ARF_phylogeny/output
+
+time iqtree3 -s ARFs_aligned_trimmed.fa -B 1000 -alrt 1000 -o "Mp_ARF3|AB981319"
+```
+
+## Plot the tree
+```{r}
+tr <- read.iqtree(here("ARF_phylogeny", "output", "ARFs_aligned_trimmed.fa.treefile"))   
+
+# Check the parsed support columns
+head(tr@data)    # should show SH_aLRT and UFboot
+
+#tr <- tr@phylo$edge.length <- sqrt(tr2phylo$edge.length)   # or log1p(...)
+
+p <- ggtree(tr) +
+  geom_tiplab(size = 3) +
+  xlim(0, max(tr@phylo$edge.length) * 3)  # room for tip labels
+
+# Show both values on each node, as SH-aLRT/UFBoot
+p + geom_nodelab(aes(label = paste0(SH_aLRT, "/", UFboot)),
+                 hjust = 1.2, vjust = -0.4, size = 2.5) #+
+#                    theme(plot.margin = margin(2, 2, 2, 2, "mm")) +
+#                      scale_x_continuous(expand = expansion(mult = 0.25)) +
+#   scale_y_continuous(expand = expansion(mult = 0.25)) 
+
+ggsave(here("ARF_phylogeny", "output", "ARFs_tree.png"), height = 8, width = 8)
+```
+

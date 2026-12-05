@@ -1,0 +1,181 @@
+IQ-TREE single-core version 3.1.4 for MacOS ARM 64-bit built Sep 10 2026
+Developed by Bui Quang Minh, Thomas Wong, Nhan Ly-Trong, Huaiyan Ren
+Contributed by Lam-Tung Nguyen, Dominik Schrempf, Chris Bielow,
+Olga Chernomor, Michael Woodhams, Diep Thi Hoang, Heiko Schmidt
+
+Host:    Julins-MacBook-Air.local (SSE4.2, 24 GB RAM)
+Command: iqtree3 -s ARFs_aligned_trimmed.fa -B 1000 -alrt 1000 -o Mp_ARF3|AB981319 --redo-tree
+Seed:    777936 (Using SPRNG - Scalable Parallel Random Number Generator)
+Time:    Fri Dec  4 14:25:12 2026
+Kernel:  SSE2
+
+NOTE: Consider using the multicore version because your CPU has 8 cores!
+
+Reading alignment file ARFs_aligned_trimmed.fa ... Fasta format detected
+Reading fasta file: done in 0.000402927 secs using 38.96% CPU
+Alignment most likely contains protein sequences
+Constructing alignment: done in 0.00050211 secs using 45.61% CPU
+Alignment has 43 sequences with 335 columns, 303 distinct patterns
+262 parsimony-informative, 24 singleton sites, 49 constant sites
+                     Gap/Ambiguity  Composition  p-value
+Analyzing sequences: done in 0.000156879 secs using 8.287% CPU
+   1  Ceric.20G087500.1.p    0.60%    passed     98.04%
+   2  Ceric.28G004000.1.p    0.30%    passed     86.73%
+   3  Ceric.03G061000.1.p    0.30%    passed     98.44%
+   4  Ceric.35G054000.1.p    1.19%    passed     99.85%
+   5  Ceric.30G022300.1.p    0.30%    passed     99.21%
+   6  117217                 0.30%    passed     97.85%
+   7  Mp_ARF1|AB981317       0.00%    passed     99.68%
+   8  181406                 0.60%    passed     92.19%
+   9  424114                 0.00%    passed     80.28%
+  10  AT1G30330              0.00%    passed     98.92%
+  11  Ceric.29G070000.1.p    1.19%    passed     99.86%
+  12  Ceric.10G078200.1.p    0.30%    passed     99.92%
+  13  AT5G37020              0.00%    passed     99.83%
+  14  AT1G19220              0.60%    passed     99.92%
+  15  AT5G20730              0.60%    passed     95.33%
+  16  81992                  0.00%    passed     99.92%
+  17  437944                 0.00%    passed     99.90%
+  18  AT5G62000              0.00%    passed     99.90%
+  19  MP_ARF2|AB981318       0.60%    passed     96.92%
+  20  AT1G59750              0.30%    passed     65.85%
+  21  AT2G46530              1.19%    passed     93.39%
+  22  AT3G61830              1.19%    passed     57.30%
+  23  AT4G23980              0.90%    passed     87.78%
+  24  AT1G35240              3.28%    passed     70.10%
+  25  AT1G34410              2.09%    passed     41.14%
+  26  AT1G35520              2.09%    passed     54.13%
+  27  AT1G34390              2.69%    passed     38.84%
+  28  AT1G34310              2.09%    passed     72.46%
+  29  AT1G35540              2.09%    passed     56.21%
+  30  AT1G34170              9.85%    passed     45.46%
+  31  Ceric.18G060100.1.p    0.60%    passed     99.97%
+  32  AT5G60450              0.60%    passed     94.43%
+  33  AT1G19850              0.60%    passed     99.96%
+  34  AT2G33860              2.09%    passed     90.99%
+  35  Ceric.03G049600.1.p    1.79%    passed     87.45%
+  36  Ceric.30G068500.1.p    2.99%    passed     79.08%
+  37  51695                  2.99%    passed     31.92%
+  38  61688                  2.39%    passed     81.40%
+  39  Mp_ARF3|AB981319       2.09%    passed     45.40%
+  40  AT2G28350              1.79%    passed     85.76%
+  41  AT4G30080              1.79%    passed     41.61%
+  42  Ceric.07G060200.1.p    2.99%    passed     86.87%
+  43  AT1G77850              2.69%    passed     85.80%
+****  TOTAL                  1.40%  0 sequences failed composition chi2 test (p-value<5%; df=19)
+Checking for duplicate sequences: done in 5.50747e-05 secs using 76.26% CPU
+
+NOTE: Restoring information from model checkpoint file ARFs_aligned_trimmed.fa.model.gz
+
+CHECKPOINT: Initial tree restored
+Perform fast likelihood tree search using LG+I+G model...
+CHECKPOINT: Tree restored, LogL: -13874.856
+NOTE: ModelFinder requires 22 MB RAM!
+ModelFinder will test up to 1232 protein models (sample size: 335 epsilon: 0.100) ...
+Akaike Information Criterion:           Q.INSECT+R5
+Corrected Akaike Information Criterion: Q.INSECT+R5
+Bayesian Information Criterion:         Q.INSECT+I+G4
+Best-fit model: Q.INSECT+I+G4 chosen according to BIC
+
+All model information printed to ARFs_aligned_trimmed.fa.model.gz
+CPU time for ModelFinder: 0.054 seconds (0h:0m:0s)
+Wall-clock time for ModelFinder: 0.066 seconds (0h:0m:0s)
+Generating 1000 samples for ultrafast bootstrap (seed: 777936)...
+
+NOTE: 9 MB RAM (0 GB) is required!
+Estimate model parameters (epsilon = 0.100)
+Thoroughly optimizing +I+G parameters from 10 start values...
+Init pinv, alpha: 0.000, 1.184 / Estimate: 0.000, 0.711 / LogL: -13759.146
+Init pinv, alpha: 0.016, 1.184 / Estimate: 0.102, 1.010 / LogL: -13750.187
+Init pinv, alpha: 0.033, 1.184 / Estimate: 0.102, 1.013 / LogL: -13750.180
+Init pinv, alpha: 0.049, 1.184 / Estimate: 0.102, 1.009 / LogL: -13750.189
+Init pinv, alpha: 0.065, 1.184 / Estimate: 0.102, 1.012 / LogL: -13750.181
+Init pinv, alpha: 0.081, 1.184 / Estimate: 0.100, 1.004 / LogL: -13750.201
+Init pinv, alpha: 0.098, 1.184 / Estimate: 0.103, 1.016 / LogL: -13750.171
+Init pinv, alpha: 0.114, 1.184 / Estimate: 0.105, 1.022 / LogL: -13750.164
+Init pinv, alpha: 0.130, 1.184 / Estimate: 0.106, 1.026 / LogL: -13750.165
+Init pinv, alpha: 0.146, 1.184 / Estimate: 0.107, 1.029 / LogL: -13750.166
+Optimal pinv,alpha: 0.105, 1.022 / LogL: -13750.164
+
+Parameters optimization took 12.090 sec
+Wrote distance file to... 
+Computing ML distances based on estimated model parameters...
+Calculating distance matrix: done in 0.415075 secs using 97.61% CPU
+Computing ML distances took 0.415195 sec (of wall-clock time) 0.405228 sec (of CPU time)
+Setting up auxiliary I and S matrices: done in 3.31402e-05 secs using 81.47% CPU
+Constructing RapidNJ tree: done in 7.20024e-05 secs using 90.27% CPU
+Computing RapidNJ tree took 0.000137 sec (of wall-clock time) 0.000102 sec (of CPU time)
+Log-likelihood of RapidNJ tree: -13795.241
+--------------------------------------------------------------------
+|             INITIALIZING CANDIDATE TREE SET                      |
+--------------------------------------------------------------------
+Generating 98 parsimony trees... 0.384 second
+Computing log-likelihood of 98 initial trees ... 5.287 seconds
+Current best score: -13750.164
+
+Do NNI search on 20 best initial trees
+Estimate model parameters (epsilon = 0.100)
+BETTER TREE FOUND at iteration 1: -13749.934
+Iteration 10 / LogL: -13757.551 / Time: 0h:0m:25s
+Iteration 20 / LogL: -13750.449 / Time: 0h:0m:32s
+Finish initializing candidate tree set (9)
+Current best tree score: -13749.934 / CPU time: 19.794
+Number of iterations: 20
+--------------------------------------------------------------------
+|               OPTIMIZING CANDIDATE TREE SET                      |
+--------------------------------------------------------------------
+Iteration 30 / LogL: -13750.457 / Time: 0h:0m:43s (0h:1m:45s left)
+Iteration 40 / LogL: -13751.429 / Time: 0h:0m:55s (0h:1m:27s left)
+Iteration 50 / LogL: -13752.520 / Time: 0h:1m:7s (0h:1m:9s left)
+Log-likelihood cutoff on original alignment: -13783.890
+Iteration 60 / LogL: -13749.950 / Time: 0h:1m:18s (0h:0m:54s left)
+Iteration 70 / LogL: -13750.035 / Time: 0h:1m:29s (0h:0m:40s left)
+Iteration 80 / LogL: -13752.686 / Time: 0h:1m:41s (0h:0m:26s left)
+Iteration 90 / LogL: -13754.145 / Time: 0h:1m:51s (0h:0m:13s left)
+Iteration 100 / LogL: -13752.131 / Time: 0h:2m:2s (0h:0m:1s left)
+Log-likelihood cutoff on original alignment: -13783.890
+NOTE: Bootstrap correlation coefficient of split occurrence frequencies: 0.999
+TREE SEARCH COMPLETED AFTER 102 ITERATIONS / Time: 0h:2m:5s
+
+--------------------------------------------------------------------
+|                    FINALIZING TREE SEARCH                        |
+--------------------------------------------------------------------
+Performs final model parameters optimization
+Estimate model parameters (epsilon = 0.010)
+1. Initial log-likelihood: -13749.934
+Optimal log-likelihood: -13749.934
+Proportion of invariable sites: 0.105
+Gamma shape alpha: 1.022
+Parameters optimization took 1 rounds (0.169 sec)
+BEST SCORE FOUND : -13749.934
+
+Testing tree branches by SH-like aLRT with 1000 replicates...
+0.352 sec.
+Creating bootstrap support values...
+Split supports printed to NEXUS file ARFs_aligned_trimmed.fa.splits.nex
+Total tree length: 14.360
+
+Total number of iterations: 102
+CPU time used for tree search: 109.556 sec (0h:1m:49s)
+Wall-clock time used for tree search: 112.039 sec (0h:1m:52s)
+Total CPU time used: 122.963 sec (0h:2m:2s)
+Total wall-clock time used: 125.681 sec (0h:2m:5s)
+
+Computing bootstrap consensus tree...
+Reading input file ARFs_aligned_trimmed.fa.splits.nex...
+43 taxa and 186 splits.
+Consensus tree written to ARFs_aligned_trimmed.fa.contree
+Reading input trees file ARFs_aligned_trimmed.fa.contree
+Log-likelihood of consensus tree: -13750.163
+
+Analysis results written to: 
+  IQ-TREE report:                ARFs_aligned_trimmed.fa.iqtree
+  Maximum-likelihood tree:       ARFs_aligned_trimmed.fa.treefile
+  Likelihood distances:          ARFs_aligned_trimmed.fa.mldist
+
+Ultrafast bootstrap approximation results written to:
+  Split support values:          ARFs_aligned_trimmed.fa.splits.nex
+  Consensus tree:                ARFs_aligned_trimmed.fa.contree
+  Screen log file:               ARFs_aligned_trimmed.fa.log
+
+Date and Time: Fri Dec  4 14:27:18 2026
